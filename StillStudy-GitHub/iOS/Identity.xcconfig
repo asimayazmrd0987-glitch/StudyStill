@@ -1,0 +1,5 @@
+// Change this single identifier before signing. The extensions and group derive their IDs from it.
+STILL_BASE = com.yourname.stillstudy
+STILL_GROUP = group.$(STILL_BASE)
+// Put your Apple developer Team ID below or choose the team in Xcode for each target.
+DEVELOPMENT_TEAM =

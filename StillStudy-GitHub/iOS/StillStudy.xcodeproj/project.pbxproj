@@ -1,0 +1,1040 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {
+
+};
+objectVersion = 56;
+objects = {
+A00000000000000000002710 = {
+isa = PBXProject;
+attributes = {
+BuildIndependentTargetsInParallel = YES;
+LastUpgradeCheck = 1600;
+};
+developmentRegion = en;
+knownRegions = (
+en,
+Base,
+);
+hasScannedForEncodings = 0;
+mainGroup = A0000000000000000000277E;
+productRefGroup = A0000000000000000000277D;
+buildConfigurationList = A00000000000000000002781;
+compatibilityVersion = "Xcode 14.0";
+projectDirPath = "";
+projectRoot = "";
+targets = (
+A00000000000000000002766,
+A00000000000000000002738,
+A00000000000000000002743,
+A0000000000000000000274C,
+A00000000000000000002771,
+A0000000000000000000277C,
+);
+};
+A00000000000000000002711 = {
+isa = PBXFileReference;
+lastKnownFileType = text.xcconfig;
+path = Identity.xcconfig;
+sourceTree = "<group>";
+};
+A00000000000000000002712 = {
+isa = PBXFileReference;
+lastKnownFileType = folder.assetcatalog;
+path = Assets.xcassets;
+sourceTree = "<group>";
+};
+A00000000000000000002713 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Coordinator.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002714 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.xml;
+path = Info.plist;
+sourceTree = "<group>";
+};
+A00000000000000000002715 = {
+isa = PBXFileReference;
+lastKnownFileType = text.xml;
+path = PrivacyInfo.xcprivacy;
+sourceTree = "<group>";
+};
+A00000000000000000002716 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Profiles.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002717 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Schedule.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002718 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.entitlements;
+path = Still.entitlements;
+sourceTree = "<group>";
+};
+A00000000000000000002719 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = StillStudy.swift;
+sourceTree = "<group>";
+};
+A0000000000000000000271A = {
+isa = PBXGroup;
+children = (
+A00000000000000000002712,
+A00000000000000000002713,
+A00000000000000000002714,
+A00000000000000000002715,
+A00000000000000000002716,
+A00000000000000000002717,
+A00000000000000000002718,
+A00000000000000000002719,
+);
+path = App;
+sourceTree = "<group>";
+};
+A0000000000000000000271B = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Session.swift;
+sourceTree = "<group>";
+};
+A0000000000000000000271C = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Timing.swift;
+sourceTree = "<group>";
+};
+A0000000000000000000271D = {
+isa = PBXGroup;
+children = (
+A0000000000000000000271B,
+A0000000000000000000271C,
+);
+path = Shared;
+sourceTree = "<group>";
+};
+A0000000000000000000271E = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.xml;
+path = Info.plist;
+sourceTree = "<group>";
+};
+A0000000000000000000271F = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Monitor.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002720 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.entitlements;
+path = Still.entitlements;
+sourceTree = "<group>";
+};
+A00000000000000000002721 = {
+isa = PBXGroup;
+children = (
+A0000000000000000000271E,
+A0000000000000000000271F,
+A00000000000000000002720,
+);
+path = Monitor;
+sourceTree = "<group>";
+};
+A00000000000000000002722 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.xml;
+path = Info.plist;
+sourceTree = "<group>";
+};
+A00000000000000000002723 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Shield.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002724 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.entitlements;
+path = Still.entitlements;
+sourceTree = "<group>";
+};
+A00000000000000000002725 = {
+isa = PBXGroup;
+children = (
+A00000000000000000002722,
+A00000000000000000002723,
+A00000000000000000002724,
+);
+path = Shield;
+sourceTree = "<group>";
+};
+A00000000000000000002726 = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Action.swift;
+sourceTree = "<group>";
+};
+A00000000000000000002727 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.xml;
+path = Info.plist;
+sourceTree = "<group>";
+};
+A00000000000000000002728 = {
+isa = PBXFileReference;
+lastKnownFileType = text.plist.entitlements;
+path = Still.entitlements;
+sourceTree = "<group>";
+};
+A00000000000000000002729 = {
+isa = PBXGroup;
+children = (
+A00000000000000000002726,
+A00000000000000000002727,
+A00000000000000000002728,
+);
+path = Action;
+sourceTree = "<group>";
+};
+A0000000000000000000272A = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = TimingTests.swift;
+sourceTree = "<group>";
+};
+A0000000000000000000272B = {
+isa = PBXGroup;
+children = (
+A0000000000000000000272A,
+);
+path = Tests;
+sourceTree = "<group>";
+};
+A0000000000000000000272C = {
+isa = PBXFileReference;
+lastKnownFileType = sourcecode.swift;
+path = Flow.swift;
+sourceTree = "<group>";
+};
+A0000000000000000000272D = {
+isa = PBXGroup;
+children = (
+A0000000000000000000272C,
+);
+path = UITests;
+sourceTree = "<group>";
+};
+A0000000000000000000272E = {
+isa = PBXFileReference;
+explicitFileType = "wrapper.app-extension";
+includeInIndex = 0;
+path = Monitor.appex;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A0000000000000000000272F = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271B;
+};
+A00000000000000000002730 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271C;
+};
+A00000000000000000002731 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271F;
+};
+A00000000000000000002732 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A0000000000000000000272F,
+A00000000000000000002730,
+A00000000000000000002731,
+);
+};
+A00000000000000000002733 = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002734 = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002735 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = Monitor;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).monitor";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Monitor/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Monitor/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A00000000000000000002736 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = Monitor;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).monitor";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Monitor/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Monitor/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A00000000000000000002737 = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A00000000000000000002735,
+A00000000000000000002736,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A00000000000000000002738 = {
+isa = PBXNativeTarget;
+buildConfigurationList = A00000000000000000002737;
+buildPhases = (
+A00000000000000000002732,
+A00000000000000000002733,
+A00000000000000000002734,
+);
+buildRules = (
+);
+dependencies = (
+);
+name = Monitor;
+productName = Monitor;
+productReference = A0000000000000000000272E;
+productType = "com.apple.product-type.app-extension";
+};
+A00000000000000000002739 = {
+isa = PBXFileReference;
+explicitFileType = "wrapper.app-extension";
+includeInIndex = 0;
+path = Shield.appex;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A0000000000000000000273A = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271B;
+};
+A0000000000000000000273B = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271C;
+};
+A0000000000000000000273C = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002723;
+};
+A0000000000000000000273D = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A0000000000000000000273A,
+A0000000000000000000273B,
+A0000000000000000000273C,
+);
+};
+A0000000000000000000273E = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A0000000000000000000273F = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002740 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = Shield;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).shield";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Shield/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Shield/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A00000000000000000002741 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = Shield;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).shield";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Shield/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Shield/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A00000000000000000002742 = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A00000000000000000002740,
+A00000000000000000002741,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A00000000000000000002743 = {
+isa = PBXNativeTarget;
+buildConfigurationList = A00000000000000000002742;
+buildPhases = (
+A0000000000000000000273D,
+A0000000000000000000273E,
+A0000000000000000000273F,
+);
+buildRules = (
+);
+dependencies = (
+);
+name = Shield;
+productName = Shield;
+productReference = A00000000000000000002739;
+productType = "com.apple.product-type.app-extension";
+};
+A00000000000000000002744 = {
+isa = PBXFileReference;
+explicitFileType = "wrapper.app-extension";
+includeInIndex = 0;
+path = Action.appex;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A00000000000000000002745 = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002726;
+};
+A00000000000000000002746 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A00000000000000000002745,
+);
+};
+A00000000000000000002747 = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002748 = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002749 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = Action;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).action";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Action/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Action/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A0000000000000000000274A = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = Action;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).action";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "Action/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "Action/Still.entitlements";
+APPLICATION_EXTENSION_API_ONLY = YES;
+SKIP_INSTALL = YES;
+};
+};
+A0000000000000000000274B = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A00000000000000000002749,
+A0000000000000000000274A,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A0000000000000000000274C = {
+isa = PBXNativeTarget;
+buildConfigurationList = A0000000000000000000274B;
+buildPhases = (
+A00000000000000000002746,
+A00000000000000000002747,
+A00000000000000000002748,
+);
+buildRules = (
+);
+dependencies = (
+);
+name = Action;
+productName = Action;
+productReference = A00000000000000000002744;
+productType = "com.apple.product-type.app-extension";
+};
+A0000000000000000000274D = {
+isa = PBXFileReference;
+explicitFileType = wrapper.application;
+includeInIndex = 0;
+path = StillStudy.app;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A0000000000000000000274E = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002713;
+};
+A0000000000000000000274F = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002716;
+};
+A00000000000000000002750 = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002717;
+};
+A00000000000000000002751 = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002719;
+};
+A00000000000000000002752 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271B;
+};
+A00000000000000000002753 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000271C;
+};
+A00000000000000000002754 = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002712;
+};
+A00000000000000000002755 = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002715;
+};
+A00000000000000000002756 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A0000000000000000000274E,
+A0000000000000000000274F,
+A00000000000000000002750,
+A00000000000000000002751,
+A00000000000000000002752,
+A00000000000000000002753,
+);
+};
+A00000000000000000002757 = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002758 = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A00000000000000000002754,
+A00000000000000000002755,
+);
+};
+A00000000000000000002759 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000272E;
+settings = {
+ATTRIBUTES = (
+RemoveHeadersOnCopy,
+);
+};
+};
+A0000000000000000000275A = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002739;
+settings = {
+ATTRIBUTES = (
+RemoveHeadersOnCopy,
+);
+};
+};
+A0000000000000000000275B = {
+isa = PBXBuildFile;
+fileRef = A00000000000000000002744;
+settings = {
+ATTRIBUTES = (
+RemoveHeadersOnCopy,
+);
+};
+};
+A0000000000000000000275C = {
+isa = PBXCopyFilesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A00000000000000000002759,
+A0000000000000000000275A,
+A0000000000000000000275B,
+);
+dstPath = "";
+dstSubfolderSpec = 13;
+name = "Embed App Extensions";
+};
+A0000000000000000000275D = {
+isa = PBXContainerItemProxy;
+containerPortal = A00000000000000000002710;
+proxyType = 1;
+remoteGlobalIDString = A00000000000000000002738;
+remoteInfo = Monitor;
+};
+A0000000000000000000275E = {
+isa = PBXTargetDependency;
+target = A00000000000000000002738;
+targetProxy = A0000000000000000000275D;
+};
+A0000000000000000000275F = {
+isa = PBXContainerItemProxy;
+containerPortal = A00000000000000000002710;
+proxyType = 1;
+remoteGlobalIDString = A00000000000000000002743;
+remoteInfo = Shield;
+};
+A00000000000000000002760 = {
+isa = PBXTargetDependency;
+target = A00000000000000000002743;
+targetProxy = A0000000000000000000275F;
+};
+A00000000000000000002761 = {
+isa = PBXContainerItemProxy;
+containerPortal = A00000000000000000002710;
+proxyType = 1;
+remoteGlobalIDString = A0000000000000000000274C;
+remoteInfo = Action;
+};
+A00000000000000000002762 = {
+isa = PBXTargetDependency;
+target = A0000000000000000000274C;
+targetProxy = A00000000000000000002761;
+};
+A00000000000000000002763 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = StillStudy;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE)";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "App/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "App/Still.entitlements";
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+};
+};
+A00000000000000000002764 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = StillStudy;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE)";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+INFOPLIST_FILE = "App/Info.plist";
+CODE_SIGN_ENTITLEMENTS = "App/Still.entitlements";
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+};
+};
+A00000000000000000002765 = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A00000000000000000002763,
+A00000000000000000002764,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A00000000000000000002766 = {
+isa = PBXNativeTarget;
+buildConfigurationList = A00000000000000000002765;
+buildPhases = (
+A00000000000000000002756,
+A00000000000000000002757,
+A00000000000000000002758,
+A0000000000000000000275C,
+);
+buildRules = (
+);
+dependencies = (
+A0000000000000000000275E,
+A00000000000000000002760,
+A00000000000000000002762,
+);
+name = StillStudy;
+productName = StillStudy;
+productReference = A0000000000000000000274D;
+productType = "com.apple.product-type.application";
+};
+A00000000000000000002767 = {
+isa = PBXFileReference;
+explicitFileType = wrapper.cfbundle;
+includeInIndex = 0;
+path = Tests.xctest;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A00000000000000000002768 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000272A;
+};
+A00000000000000000002769 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A00000000000000000002768,
+);
+};
+A0000000000000000000276A = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A0000000000000000000276B = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A0000000000000000000276C = {
+isa = PBXContainerItemProxy;
+containerPortal = A00000000000000000002710;
+proxyType = 1;
+remoteGlobalIDString = A00000000000000000002766;
+remoteInfo = StillStudy;
+};
+A0000000000000000000276D = {
+isa = PBXTargetDependency;
+target = A00000000000000000002766;
+targetProxy = A0000000000000000000276C;
+};
+A0000000000000000000276E = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = Tests;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).tests";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+GENERATE_INFOPLIST_FILE = YES;
+TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StillStudy.app/StillStudy";
+BUNDLE_LOADER = "$(TEST_HOST)";
+};
+};
+A0000000000000000000276F = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = Tests;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).tests";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+GENERATE_INFOPLIST_FILE = YES;
+TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StillStudy.app/StillStudy";
+BUNDLE_LOADER = "$(TEST_HOST)";
+};
+};
+A00000000000000000002770 = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A0000000000000000000276E,
+A0000000000000000000276F,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A00000000000000000002771 = {
+isa = PBXNativeTarget;
+buildConfigurationList = A00000000000000000002770;
+buildPhases = (
+A00000000000000000002769,
+A0000000000000000000276A,
+A0000000000000000000276B,
+);
+buildRules = (
+);
+dependencies = (
+A0000000000000000000276D,
+);
+name = Tests;
+productName = Tests;
+productReference = A00000000000000000002767;
+productType = "com.apple.product-type.bundle.unit-test";
+};
+A00000000000000000002772 = {
+isa = PBXFileReference;
+explicitFileType = wrapper.cfbundle;
+includeInIndex = 0;
+path = UITests.xctest;
+sourceTree = BUILT_PRODUCTS_DIR;
+};
+A00000000000000000002773 = {
+isa = PBXBuildFile;
+fileRef = A0000000000000000000272C;
+};
+A00000000000000000002774 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+A00000000000000000002773,
+);
+};
+A00000000000000000002775 = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002776 = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+runOnlyForDeploymentPostprocessing = 0;
+files = (
+);
+};
+A00000000000000000002777 = {
+isa = PBXContainerItemProxy;
+containerPortal = A00000000000000000002710;
+proxyType = 1;
+remoteGlobalIDString = A00000000000000000002766;
+remoteInfo = StillStudy;
+};
+A00000000000000000002778 = {
+isa = PBXTargetDependency;
+target = A00000000000000000002766;
+targetProxy = A00000000000000000002777;
+};
+A00000000000000000002779 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_NAME = UITests;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).uitests";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+GENERATE_INFOPLIST_FILE = YES;
+TEST_TARGET_NAME = StillStudy;
+};
+};
+A0000000000000000000277A = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_NAME = UITests;
+PRODUCT_BUNDLE_IDENTIFIER = "$(STILL_BASE).uitests";
+CODE_SIGN_STYLE = Automatic;
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/Frameworks",
+"@executable_path/../../Frameworks",
+);
+GENERATE_INFOPLIST_FILE = YES;
+TEST_TARGET_NAME = StillStudy;
+};
+};
+A0000000000000000000277B = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A00000000000000000002779,
+A0000000000000000000277A,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+A0000000000000000000277C = {
+isa = PBXNativeTarget;
+buildConfigurationList = A0000000000000000000277B;
+buildPhases = (
+A00000000000000000002774,
+A00000000000000000002775,
+A00000000000000000002776,
+);
+buildRules = (
+);
+dependencies = (
+A00000000000000000002778,
+);
+name = UITests;
+productName = UITests;
+productReference = A00000000000000000002772;
+productType = "com.apple.product-type.bundle.ui-testing";
+};
+A0000000000000000000277D = {
+isa = PBXGroup;
+name = Products;
+children = (
+A0000000000000000000272E,
+A00000000000000000002739,
+A00000000000000000002744,
+A0000000000000000000274D,
+A00000000000000000002767,
+A00000000000000000002772,
+);
+sourceTree = "<group>";
+};
+A0000000000000000000277E = {
+isa = PBXGroup;
+children = (
+A00000000000000000002711,
+A0000000000000000000271A,
+A0000000000000000000271D,
+A00000000000000000002721,
+A00000000000000000002725,
+A00000000000000000002729,
+A0000000000000000000272B,
+A0000000000000000000272D,
+A0000000000000000000277D,
+);
+sourceTree = "<group>";
+};
+A0000000000000000000277F = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+SDKROOT = iphoneos;
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = NO;
+TARGETED_DEVICE_FAMILY = 1;
+SWIFT_VERSION = 5.0;
+IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+MARKETING_VERSION = 1.0;
+CURRENT_PROJECT_VERSION = 1;
+CLANG_ENABLE_MODULES = YES;
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+ENABLE_TESTABILITY = YES;
+DEBUG_INFORMATION_FORMAT = dwarf;
+};
+baseConfigurationReference = A00000000000000000002711;
+};
+A00000000000000000002780 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+SDKROOT = iphoneos;
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = NO;
+TARGETED_DEVICE_FAMILY = 1;
+SWIFT_VERSION = 5.0;
+IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+MARKETING_VERSION = 1.0;
+CURRENT_PROJECT_VERSION = 1;
+CLANG_ENABLE_MODULES = YES;
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+ENABLE_TESTABILITY = NO;
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+};
+baseConfigurationReference = A00000000000000000002711;
+};
+A00000000000000000002781 = {
+isa = XCConfigurationList;
+buildConfigurations = (
+A0000000000000000000277F,
+A00000000000000000002780,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+};
+rootObject = A00000000000000000002710;
+}
