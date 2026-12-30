@@ -18,6 +18,7 @@ final class Store {
         final Set<String> apps=new HashSet<>();
         Entry(JSONObject o)throws JSONException{
             id=o.optString("id",id);title=o.optString("title","Study");mode=o.getString("mode");
+            strict=o.optBoolean("strict",false)&&mode.equals("study");
             enabled=o.optBoolean("enabled",true);days=o.optInt("days");
             start=o.optLong("start");end=o.optLong("end");skipped=o.optLong("skipped",-1);
             from=o.optInt("from");to=o.optInt("to");
@@ -25,7 +26,7 @@ final class Store {
             for(int i=0;i<arr.length();i++)apps.add(arr.getString(i));
         }
         JSONObject json()throws JSONException{
-            return new JSONObject().put("id",id).put("title",title).put("mode",mode).put("enabled",enabled)
+            return new JSONObject().put("id",id).put("strict",strict).put("title",title).put("mode",mode).put("enabled",enabled)
                 .put("days",days).put("start",start).put("end",end).put("skipped",skipped)
                 .put("from",from).put("to",to).put("apps",new JSONArray(apps));
         }
@@ -79,7 +80,15 @@ final class Store {
             return PauseRules.applies(ready,active.contains(now),e.mode,e.apps,name,false,true,system);
         }catch(Exception ignored){return false;}
     }
+    boolean locked(){
+        return Clockwork.locked(active,now);
+    }
+    void requireEditable(String id){
+        if(Clockwork.protects(active,now,id))
+            throw new IllegalArgumentException("Strict session in progress. Wait until the scheduled end.");
+    }
     void add(Entry e) {
+        requireEditable(e.id);
         if(e.title.length()>80||!Arrays.asList("study","essential","timer").contains(e.mode))throw new IllegalArgumentException("Review your profile.");
         if(e.mode.equals("study")&&e.apps.isEmpty())throw new IllegalArgumentException("Choose an app to pause first.");
         if(!e.mode.equals("timer")&&!ready&&e.enabled)throw new IllegalArgumentException("Enable app pause first or use Timer only.");
@@ -89,10 +98,11 @@ final class Store {
         plans.removeIf(p->p.id.equals(e.id));plans.add(e);scan();
     }
     void end(){
+        requireEditable(null);
         if(active!=null){if(active.plan.days==0)plans.remove(active.plan);else active.plan.skipped=active.start;}
         scan();
     }
-    void stopAll(){for(Entry e:plans)e.enabled=false;plans.removeIf(p->p.days==0);scan();}
+    void stopAll(){requireEditable(null);for(Entry e:plans)e.enabled=false;plans.removeIf(p->p.days==0);scan();}
     JSONObject window(Window w)throws JSONException{
         if(w==null)return null;
         return ((Entry)w.plan).json().put("actualStart",w.start).put("actualEnd",w.end).put("key",w.key());

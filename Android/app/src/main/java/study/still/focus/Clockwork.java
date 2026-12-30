@@ -9,7 +9,7 @@ final class Clockwork {
         String id = UUID.randomUUID().toString();
         long start, end, skipped = -1;
         int days, from, to;
-        boolean enabled = true;
+        boolean enabled = true, strict;
         int duration() { int n=(to-from+1440)%1440;return n==0?1440:n; }
         Window on(LocalDate day, ZoneId zone) {
             if ((days & (1 << (day.getDayOfWeek().getValue()-1)))==0) return null;
@@ -37,6 +37,12 @@ final class Clockwork {
         String key(){return plan.id+"@"+start;}
         boolean contains(long n){return start<=n && n<end;}
         boolean overlaps(Window b){return start<b.end && b.start<end;}
+    }
+    static boolean locked(Window active,long now){
+        return active!=null && active.contains(now) && active.plan.strict;
+    }
+    static boolean protects(Window active,long now,String id){
+        return locked(active,now) && (id==null || active.plan.id.equals(id));
     }
     static boolean conflict(Plan a,Plan b,ZoneId zone){
         if(!a.enabled||!b.enabled)return false;

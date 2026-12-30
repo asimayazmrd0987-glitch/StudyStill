@@ -68,6 +68,7 @@ public final class MainActivity extends Activity {
         if(old!=null)try{old.destroy();}catch(RuntimeException ignored){}
         line("Still Study",32).setTypeface(android.graphics.Typeface.SERIF);
         line("Quick mode • "+cause,15);
+        boolean locked=false;
         try{
             JSONObject state=new JSONObject(new Bridge().call("state","{}"));
             JSONObject active=state.optJSONObject("active");
@@ -76,7 +77,9 @@ public final class MainActivity extends Activity {
                 long end=active.getLong("actualEnd");
                 line("Ends at "+android.text.format.DateFormat.getTimeFormat(this).format(new Date(end)),25);
                 line(active.optString("mode").equals("timer")?"Timer only":state.optBoolean("ready")?"App pause enabled":"App pause unavailable",16);
-                button("End session",()->{new Bridge().call("end","{}");fallbackView(cause);});
+                locked=active.optBoolean("strict");
+                if(locked)line("Strict session. Unlocks automatically at the end time.",16);
+                else button("End session",()->{new Bridge().call("end","{}");fallbackView(cause);});
                 ui.postDelayed(()->fallbackView(cause),Math.max(300,end-System.currentTimeMillis()+100));
             } else {
                 EditText length=new EditText(this);length.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -88,7 +91,7 @@ public final class MainActivity extends Activity {
                 else button("Start with app pause",()->startQuick(length,false));
             }
         }catch(Exception ex){line("Unable to read session status.",15);}
-        button("Stop all restrictions",()->{new Bridge().call("stop","{}");fallbackView(cause);});
+        if(!locked)button("Stop all restrictions",()->{new Bridge().call("stop","{}");fallbackView(cause);});
         line("Update Android System WebView and Chrome in Google Play, then retry the full screen.",15);
         button("Retry full screen",this::recreate);
     }
@@ -165,7 +168,9 @@ public final class MainActivity extends Activity {
                             return new JSONObject().put("apps",labels).toString();
                         case "access":runOnUiThread(MainActivity.this::consent);break;
                         case "disable":
-                            s.stopAll();s.prefs.edit().putBoolean("consent",false).commit();s.ready=false;
+                            // Privacy takes priority. Consent can always be withdrawn without editing a strict plan.
+                            if(!s.locked())s.stopAll();
+                            s.prefs.edit().putBoolean("consent",false).commit();s.ready=false;
                             runOnUiThread(()->open(Settings.ACTION_ACCESSIBILITY_SETTINGS));break;
                         case "quiet":runOnUiThread(()->open(Settings.ACTION_SOUND_SETTINGS));break;
                         case "settings":s.prefs.edit().putString("settings",raw).commit();break;
@@ -179,7 +184,7 @@ public final class MainActivity extends Activity {
                             Store.Entry entry=new Store.Entry(x);
                             if(s.active!=null&&entry.id.equals(s.active.plan.id)&&!x.optBoolean("extend"))throw new IllegalArgumentException("End this session before editing.");
                             s.add(entry);break;
-                        case "remove":s.plans.removeIf(e->e.id.equals(x.optString("id")));s.scan();break;
+                        case "remove":s.requireEditable(x.optString("id"));s.plans.removeIf(e->e.id.equals(x.optString("id")));s.scan();break;
                         case "end":s.end();break;
                         case "stop":s.stopAll();break;
                         case "state":break;
