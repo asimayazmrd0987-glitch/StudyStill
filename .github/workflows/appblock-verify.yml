@@ -1,0 +1,56 @@
+name: App Block 2.1 Android verification
+on:
+  push:
+    branches: [app-block-2.1-android-test]
+    paths: ['.github/workflows/appblock-verify.yml','verify21/**','downloads/AppBlock-2.1.apk']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 34]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify anonymous download, signature and checksum
+        run: |
+          cd downloads
+          sha256sum -c AppBlock-2.1.apk.sha256
+          curl --retry 4 --retry-all-errors --fail --location --silent --show-error "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/downloads/AppBlock-2.1.apk" -o /tmp/public.apk
+          cmp AppBlock-2.1.apk /tmp/public.apk
+          sha256sum /tmp/public.apk
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - name: Prepare Android tools and hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/public.apk
+      - name: Install, select apps and check touches before, during and after blocking
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          script: |
+            bash verify21/probes.sh
+            python3 -u verify21/device.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.api }}-evidence
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: warn
