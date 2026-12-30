@@ -1,4 +1,4 @@
-name: Still Study Android trial
+name: Still Study Home trial
 on:
   push:
     branches: [still-study-strict-1.2]
@@ -28,15 +28,25 @@ jobs:
         run: |
           set -eu
           node checks/strict-ui.cjs
-          src=app/src/main/java/study/still/focus
-          javac -d "$RUNNER_TEMP/checks" "$src/Clockwork.java" "$src/PauseRules.java" checks/StrictHours.java
+          node checks/home-ui.cjs
+          src=home/src/main/java/study/still/focus
+          javac -d "$RUNNER_TEMP/checks" "$src/Clockwork.java" "$src/PauseRules.java" checks/StrictHours.java checks/ClockTest.java checks/PauseRulesTest.java
           java -cp "$RUNNER_TEMP/checks" study.still.focus.StrictHours
-          gradle --no-daemon :app:assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+          java -cp "$RUNNER_TEMP/checks" study.still.focus.ClockTest
+          java -cp "$RUNNER_TEMP/checks" study.still.focus.PauseRulesTest
+          gradle --no-daemon :home:assembleDebug
+          cp home/build/outputs/apk/debug/home-debug.apk app.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app.apk
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging app.apk > "$RUNNER_TEMP/manifest.txt"
-          grep -F "name='study.still.focus.trial'" "$RUNNER_TEMP/manifest.txt"
+          grep -F "name='study.still.focus.home'" "$RUNNER_TEMP/manifest.txt"
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/manifest.txt"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump xmltree app.apk AndroidManifest.xml > "$RUNNER_TEMP/manifest-tree.txt"
+          grep -F 'android.intent.category.HOME' "$RUNNER_TEMP/manifest-tree.txt"
+          grep -F "versionName='1.2.1'" "$RUNNER_TEMP/manifest.txt"
+          if grep -E 'E: (uses-permission|service)|BIND_ACCESSIBILITY_SERVICE' "$RUNNER_TEMP/manifest-tree.txt"; then
+            echo "Unexpected permission or service in Home build" >&2
+            exit 1
+          fi
           sha256sum app.apk > app.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
