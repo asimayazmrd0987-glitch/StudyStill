@@ -1,0 +1,45 @@
+name: Still Study Android trial
+on:
+  push:
+    branches: [still-study-strict-1.2]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Test schedule and create trial APK
+        working-directory: Android
+        run: |
+          set -eu
+          node checks/strict-ui.cjs
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          src=app/src/main/java/study/still/focus
+          javac -d "$RUNNER_TEMP/checks" "$src/Clockwork.java" "$src/PauseRules.java" checks/StrictHours.java
+          java -cp "$RUNNER_TEMP/checks" study.still.focus.StrictHours
+          gradle --no-daemon :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging app.apk > "$RUNNER_TEMP/manifest.txt"
+          grep -F "name='study.still.focus.trial'" "$RUNNER_TEMP/manifest.txt"
+          grep -F "sdkVersion:'26'" "$RUNNER_TEMP/manifest.txt"
+          sha256sum app.apk > app.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Still-Study-Android-Trial
+          path: |
+            Android/app.apk
+            Android/app.apk.sha256
+          if-no-files-found: error
+          retention-days: 14

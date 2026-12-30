@@ -520,6 +520,24 @@
         set();
         draw();
       }
+      function strictChoice(x, binding) {
+        if(x.mode!=="study")return "";
+        return '<div class="box">'+check("Strict focus",!!x.strict,binding+"=this.checked"+(binding==="p.strict"?";set()":""))+
+          '<small>No early finish, changes or extensions inside Still Study while active. Phone calls, emergency access and Android Settings remain available. WhatsApp calls may be affected.</small></div>';
+      }
+      function agree(x){
+        if(x.mode!=="study"||!x.strict||!x.enabled)return true;
+        if(x.days===127 && x.to===x.from){note("Leave an unlocked period during the week.");return false;}
+        const time=x.days?days.filter((_,i)=>x.days&(1<<i)).join(" ")+" · "+hh(x.from)+" – "+hh(x.to)+(x.to<=x.from?" next day":""):when(x.start)+" – "+when(x.end);
+        const apps=send("apps").filter(a=>x.apps.includes(a.id)).map(a=>a.name);
+        if(!apps.length){note("Choose an installed app first.");return false;}
+        return confirm("Confirm strict focus?\n"+time+"\n"+apps.join(", ")+"\nYou cannot finish early inside Still Study during this time. Try a short test first. Android accessibility permission can always be withdrawn.");
+      }
+      function university(){
+        draft={...snapshot(),mode:"study",apps:[...p.study],title:"University",days:31,from:480,to:960,strict:true};
+        editing=true;
+        scheduleForm();
+      }
       function today() {
         let a = d.active;
         if (a)
@@ -537,9 +555,9 @@
                 ? "App pause is connected. Selected apps show a pause screen when opened."
                 : "Blocking unavailable. This timer continues without protection.") +
             "</p></div>" +
-            (!a.days ? btn("Extend by 15 min", "extend()") : "") +
+            (a.strict ? '<div class="box"><b>Strict focus</b><p>Locked until '+when(a.actualEnd)+'. Your apps return automatically.</p></div>' : (!a.days ? btn("Extend by 15 min", "extend()") : "") +
             btn("End session", "finish()", "wide danger") +
-            btn("Stop all restrictions", "stopAll()", "wide danger")
+            btn("Stop all restrictions", "stopAll()", "wide danger"))
           );
         let next = d.plans
           .filter((e) => e.enabled && e.next > Date.now())
@@ -570,11 +588,13 @@
           (p.mode !== "timer" && !d.ready
             ? "<small>Choose your apps and enable app pause once. No Focus mode needed.</small>"
             : "") +
+          strictChoice(p,"p.strict") +
           btn(
             p.mode === "timer" ? "Start timer" : (!d.ready || (p.mode==="study" && !p.study.length)) ? "Set up app pause" : "Start session",
             "start()",
             "prime",
           ) +
+          btn("University · Mon–Fri · 8 AM–4 PM","university()") +
           (next
             ? '<small class="center">Next · ' + when(next.next) + "</small>"
             : "") +
@@ -712,6 +732,10 @@
       }
       function ready(x) {
         if (x.mode === "timer") return true;
+        if(x.mode==="study" && x.strict && !d.ready){
+          note("Enable app pause before confirming strict focus.");
+          return false;
+        }
         if (!d.ready) {
           if (confirm("App pause is off. Continue with a timer only?")) {
             x.mode = "timer";
@@ -743,7 +767,8 @@
           profiles();
           return;
         }
-        if (ready(x) && send("save", x)) go(0);
+        x.strict=x.mode==="study" && !!p.strict;
+        if (ready(x) && agree(x) && send("save", x)) go(0);
       }
       function extend() {
         let a = d.active;
@@ -765,6 +790,7 @@
       function schedules() {
         return (
           "<h1>Schedule</h1><p>Each session saves its own copy of your profile.</p>" +
+          btn("University · 8 AM–4 PM", "university()") +
           btn("Schedule a session", "newPlan(false)", "prime") +
           btn("Repeat weekly", "newPlan(true)") +
           d.plans
@@ -772,7 +798,7 @@
               (
                 e,
                 i,
-              ) => `<div class="box"><b>${esc(e.title || modes[e.mode])}</b><p>${modes[e.mode]} · ${e.days ? days.filter((_, j) => e.days & (1 << j)).join(" ") + "<br>" + hh(e.from) + " – " + hh(e.to) + (e.to <= e.from ? " next day" : "") : when(e.start) + " – " + when(e.end)}</p>
+              ) => `<div class="box"><b>${esc(e.title || modes[e.mode])}</b><p>${modes[e.mode]} ${e.strict?"· Strict ":""}· ${e.days ? days.filter((_, j) => e.days & (1 << j)).join(" ") + "<br>" + hh(e.from) + " – " + hh(e.to) + (e.to <= e.from ? " next day" : "") : when(e.start) + " – " + when(e.end)}</p>
  ${(d.active && d.active.id) === e.id ? btn("In session · View", "go(0)") : `<div class="row">${btn("Edit", "edit(" + i + ")", "")}${btn(e.enabled ? "Disable" : "Enable", "switchPlan(" + i + ")", "")}${btn("Delete", "del(" + i + ")", "danger")}</div>`}</div>`,
             )
             .join("") +
@@ -781,7 +807,7 @@
       }
       function switchPlan(i) {
         let e = { ...d.plans[i], enabled: !d.plans[i].enabled };
-        if ((!e.enabled || ready(e)) && send("save", e)) go(1);
+        if ((!e.enabled || (ready(e) && agree(e))) && send("save", e)) go(1);
       }
       function del(i) {
         if (confirm("Delete this schedule?") && send("remove", d.plans[i]))
@@ -798,8 +824,9 @@
         draft = {
           ...snapshot(),
           days: repeat ? 31 : 0,
-          from: 960,
-          to: 1080,
+          from: 480,
+          strict: !!p.strict,
+          to: 960,
           start: t,
           end: t + 3600000,
         };
@@ -847,6 +874,8 @@
  <label>End<input type="time" value="${hh(x.to)}" onchange="draft.to=mins(this.value)"></label>`
               : `<label>Start<input type="datetime-local" value="${local(x.start)}" onchange="draft.start=Date.parse(this.value)"></label>
  <label>End<input type="datetime-local" value="${local(x.end)}" onchange="draft.end=Date.parse(this.value)"></label>`) +
+            strictChoice(x,"draft.strict") +
+            (x.mode!=="timer"&&!d.ready?btn("Enable app pause","send('access')"):"")+
             "<p>Changes apply to this plan and future repeats. Timings follow the local clock.</p>" +
             btn("Save schedule", "commitPlan()", "prime"),
         );
@@ -861,7 +890,7 @@
               draft.end - draft.start > 26 * 3600000
         )
           return note("Choose valid times and at least one day.");
-        if (ready(draft) && send("save", draft)) go(1);
+        if (send("state") && ready(draft) && agree(draft) && send("save", draft)) go(d.active?0:1);
       }
       function settings() {
         return (
@@ -873,12 +902,12 @@
           ) +
           (d.consent
             ? btn(
-                "Withdraw permission and stop",
-                "if(confirm('Stop all schedules and withdraw consent? Turn off Still Study in Android settings too.')){send('disable');go(2)}",
+                "Manage accessibility consent",
+                "if(confirm('Withdraw app pause access? Strict schedules stay saved. Turn off Still Study in Android Settings too.')){send('disable');go(2)}",
                 "wide danger",
               )
             : "") +
-          btn("Stop all restrictions", "stopAll()", "wide danger") +
+          (!(d.active&&d.active.strict)?btn("Stop all restrictions", "stopAll()", "wide danger"):"<p>Strict focus ends automatically at "+when(d.active.actualEnd)+".</p>") +
           '<div class="box">' +
           check(
             "Session-end alerts",

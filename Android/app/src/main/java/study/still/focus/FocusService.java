@@ -32,8 +32,9 @@ public final class FocusService extends AccessibilityService {
                 if(s.next!=Long.MAX_VALUE)handler.postDelayed(update,Math.max(100,s.next-s.now+50));
                 if(foreground==null || !getSystemService(PowerManager.class).isInteractive()
                     ||getSystemService(KeyguardManager.class).isKeyguardLocked()||!s.blocks(foreground))return;
+                String blocked=foreground;
                 foreground=null;
-                startActivity(new Intent(this,PauseActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                startActivity(new Intent(this,PauseActivity.class).putExtra("blocked",blocked).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP));
             }catch(Exception ignored){foreground=null;}
         }
     }
