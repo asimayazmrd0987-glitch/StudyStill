@@ -26,7 +26,7 @@ def click(n):
 def hit(nodes,text,x,y):
     for n in nodes:
         s=(n.get('text') or n.get('content-desc') or '').lower().strip()
-        if s.startswith(text.lower()) and len(area(n))==4:
+        if (s==text.lower() or s.startswith(text.lower()+' ·') or (s.startswith(text.lower()) and n.get('class','').endswith('Button'))) and len(area(n))==4:
             click(n);return
     print('Using fallback coordinates for',text)
     tap(x,y)
@@ -76,8 +76,8 @@ def test():
     nodes=tree('pick')
     snap('pick')
     print('Picker',[(n.get('text','') or n.get('content-desc',''))[:35] for n in nodes if n.get('text') or n.get('content-desc')][:16])
-    hit(nodes,'AAA alpha',320,565)
-    hit(nodes,'AAA beta',320,698)
+    hit(nodes,'AAA alpha',320,570)
+    hit(nodes,'AAA beta',320,700)
     snap('selected')
     hit(tree('selected'),'Done',360,1240)
     time.sleep(.5)
@@ -85,7 +85,7 @@ def test():
     snap('duration')
     inputs=[n for n in timing if n.get('class','').endswith('EditText')]
     if len(inputs)>=3:click(inputs[-1])
-    else:tap(584,435)
+    else:tap(584,450)
     time.sleep(.6)
     sh('input','keyevent','KEYCODE_MOVE_END','KEYCODE_DEL','KEYCODE_DEL')
     sh('input','text','45')
